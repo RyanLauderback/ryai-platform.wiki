@@ -1,97 +1,111 @@
 # By the numbers
 
-A quantitative snapshot of the Corvex Console repository: size, activity, churn, and shape. All figures are computed from the Git history and tracked files only.
+A quantitative snapshot of the Corvex Console repository: size, activity, churn, and shape. All figures come from Git history and tracked files.
 
-Data collected on 2026-09-21. Generated artifacts (`node_modules`, `dist`, `coverage`, `test-results`) and `package-lock.json` are excluded everywhere below.
+Data was collected from commit `9243e1c` on 2026-09-27. The size tables use that committed tree, not local working-tree changes. `package-lock.json` is excluded because it is generated dependency data; untracked build outputs such as `node_modules/`, `dist/`, `coverage/`, and `test-results/` are absent by definition. The tracked `public/mockServiceWorker.js` is included and identified as generated where relevant.
 
 ## Size
 
-The repository tracks 70 files totaling about 2,849 lines, of which roughly 2,132 lines are TypeScript/TSX. See [Overview](overview) for what those files implement.
+The repository tracks 103 files. Excluding `package-lock.json`, the measured 102 files contain 4,668 lines. TypeScript and TSX account for 2,147 lines, while the generated wiki contributes 1,712 lines across 32 tracked entries. See [Overview](overview) for what the application files implement.
 
-| Language / type | Files | Lines |
-| --- | --- | --- |
-| TSX (components, pages, tests) | 31 | 1,468 |
-| TS (logic, config, mocks) | 18 | 664 |
+| Language or type | Files | Lines |
+| --- | ---: | ---: |
+| Markdown | 36 | 1,845 |
+| TSX | 31 | 1,483 |
+| TypeScript | 18 | 664 |
+| JavaScript | 4 | 409 |
+| JSON | 3 | 166 |
 | CSS | 1 | 34 |
-| JSON (`package.json`, `tsconfig.json`) | 2 | 110 |
-| Markdown (docs) | 4 | 119 |
-| HTML (`index.html`) | 1 | 13 |
-| Other (JS worker/configs, YAML, TOML, hooks) | 13 | ~441 |
+| Other (YAML, HTML, TOML, hooks, environment example) | 9 | 67 |
+| **Total** | **102** | **4,668** |
 
 ```mermaid
 xychart-beta horizontal
-    x-axis ["TSX", "TS", "Other", "Markdown", "JSON", "CSS", "HTML"]
-    bar [1468, 664, 441, 119, 110, 34, 13]
+    x-axis ["Markdown", "TSX", "TypeScript", "JavaScript", "JSON", "Other", "CSS"]
+    bar [1845, 1483, 664, 409, 166, 67, 34]
 ```
 
 File counts by role:
 
-| Category | Count | Examples |
-| --- | --- | --- |
-| Application source (`src/` minus tests) | 48 | pages, components, store, mocks |
-| Test files | 4 | `src/test/app.test.tsx`, `src/test/analytics.test.ts`, `src/test/setup.ts`, `e2e/smoke.spec.ts` |
-| Config / tooling / docs (repo root) | 18 | `vite.config.ts`, `netlify.toml`, `.github/workflows/ci.yml`, `README.md` |
+| Category | Files | Lines | Examples |
+| --- | ---: | ---: | --- |
+| Application source (`src/` minus `src/test/`) | 43 | 1,911 | pages, components, stores, mocks |
+| Tests (`src/test/` and `e2e/`) | 4 | 207 | `src/test/app.test.tsx`, `e2e/smoke.spec.ts` |
+| Wiki (`droid-wiki/`) | 32 | 1,712 | 31 Markdown pages and `droid-wiki/.wiki-meta.json` |
+| Root configuration, docs, and tooling | 23 | 838 | `vite.config.ts`, `README.md`, `.github/workflows/ci.yml` |
 
 ## Activity
 
-All 18 commits carry timestamps on a single evening, 2026-09-21, between 22:18:44 and 22:27:52 -04:00. That is the complete activity history: one burst of about 9 minutes that walks from scaffold to deployment config. There is no earlier or later activity to chart.
+The history now contains 34 commits across four active dates. The first 18 still form the extraordinary nine-minute application build, but documentation, copy experiments, naming enforcement, merges, and resets extended the record through 2026-09-27.
+
+| Date | Commits | What happened |
+| --- | ---: | --- |
+| 2026-09-21 | 18 | Scaffold, product, tests, delivery setup, and marketing refactor |
+| 2026-09-22 | 1 | Generated codebase wiki |
+| 2026-09-23 | 13 | Contributor guide, repeated CVX-42 copy trials, naming rules, merges, and reverts |
+| 2026-09-27 | 2 | Delayed copy merge and final reset |
+
+Five commits are merges and 29 are ordinary commits. Three ordinary commits share the subject `revert: restore pre-demo main state`. There are no tags.
 
 ### Churn hotspots
 
-Most-changed files by cumulative lines added (via `git log --numstat`, `package-lock.json` excluded):
+Most-changed paths by cumulative added and deleted lines from `git log --numstat`, with `package-lock.json` excluded:
 
-| File | Added | Deleted | Touches |
-| --- | --- | --- | --- |
+| Path | Added | Deleted | Touches |
+| --- | ---: | ---: | ---: |
 | `public/mockServiceWorker.js` (generated) | 361 | 0 | 1 |
-| `src/config/brand.ts` | 144 | 3 | 2 |
-| `src/pages/LandingPage.tsx` (deleted in HEAD refactor) | 139 | 139 | 2 |
+| `src/pages/LandingPage.tsx` (deleted) | 139 | 139 | 2 |
+| `src/test/app.test.tsx` | 159 | 49 | 8 |
+| `src/config/brand.ts` | 165 | 24 | 8 |
+| `src/pages/app/DashboardPage.tsx` | 128 | 19 | 2 |
+| `src/layouts/ConsoleLayout.tsx` | 127 | 17 | 2 |
 | `src/pages/app/AssistantPage.tsx` | 137 | 0 | 1 |
 | `src/pages/app/IntegrationsPage.tsx` | 123 | 0 | 1 |
-| `src/test/app.test.tsx` | 111 | 1 | 2 |
-| `src/layouts/ConsoleLayout.tsx` | 107 | 0 | 1 |
-| `src/pages/app/ExplorerPage.tsx` | 107 | 0 | 1 |
-| `src/pages/app/DashboardPage.tsx` | 103 | 0 | 1 |
-| `src/mocks/handlers.ts` | 99 | 1 | 2 |
+| `src/mocks/handlers.ts` | 105 | 7 | 8 |
+| `e2e/smoke.spec.ts` | 50 | 13 | 8 |
 
-Most files were touched exactly once: written in the build burst and never edited again. The only files with real churn are the ones revisited by the final marketing refactor (`src/config/brand.ts`, the deleted `src/pages/LandingPage.tsx`, `src/mocks/handlers.ts`, `src/test/app.test.tsx`).
+The copy experiment explains the eight-touch cluster around `src/config/brand.ts`, `src/test/app.test.tsx`, `src/mocks/handlers.ts`, and `e2e/smoke.spec.ts`: nearly identical copy changes were applied, merged, and reversed several times. The naming-convention commit separately expanded `src/layouts/ConsoleLayout.tsx` and `src/pages/app/DashboardPage.tsx`.
 
 ## Bot-attributed commits
 
-18 of 18 commits (100%) carry a `Co-authored-by: factory-droid[bot]` trailer. Every commit is authored by the single human author RyanLauderback.
+29 of 34 commits, or 85.3%, carry a `Co-authored-by: factory-droid[bot]` trailer. That is every non-merge commit. The five GitHub-generated merge commits have no such trailer. All 34 commits use the author name RyanLauderback, split across a personal email on 29 commits and a GitHub no-reply address on the five merges.
 
-This trailer count is a lower bound on AI-assisted work: it only captures commits where the tool recorded itself as co-author. It says nothing about how much of each diff was machine-generated versus human-written, and the ~9-minute total commit span suggests heavy orchestration across the board.
+Trailer counts are only evidence of recorded co-authorship. They do not measure how much of a diff was generated or edited by a person.
 
 ## Complexity
 
 ### Average file size by top-level `src/` directory
 
-| Directory | Files | Lines | Avg lines/file |
-| --- | --- | --- | --- |
-| `src/pages/` | 7 | 682 | 97 |
-| `src/layouts/` | 2 | 156 | 78 |
-| `src/test/` | 3 | 172 | 57 |
-| `src/mocks/` | 4 | 184 | 46 |
-| `src/marketing/` | 11 | 298 | 27 |
-| `src/store/` | 2 | 50 | 25 |
-| `src/lib/` | 4 | 84 | 21 |
-| `src/components/` | 8 | 161 | 20 |
+| Directory | Files | Lines | Average lines per file |
+| --- | ---: | ---: | ---: |
+| `src/pages/` | 7 | 691 | 98.7 |
+| `src/layouts/` | 2 | 159 | 79.5 |
+| `src/test/` | 3 | 172 | 57.3 |
+| `src/mocks/` | 4 | 184 | 46.0 |
+| `src/` root | 3 | 95 | 31.7 |
+| `src/marketing/` | 11 | 301 | 27.4 |
+| `src/store/` | 2 | 50 | 25.0 |
+| `src/types/` | 1 | 45 | 45.0 |
+| `src/lib/` | 4 | 84 | 21.0 |
+| `src/components/` | 8 | 161 | 20.1 |
+| `src/config/` | 1 | 141 | 141.0 |
 
 ### Largest files
 
-| File | Lines |
-| --- | --- |
+| Path | Lines |
+| --- | ---: |
 | `public/mockServiceWorker.js` (generated by MSW) | 361 |
 | `src/config/brand.ts` | 141 |
 | `src/pages/app/AssistantPage.tsx` | 137 |
 | `src/pages/app/IntegrationsPage.tsx` | 123 |
 | `src/test/app.test.tsx` | 110 |
+| `src/layouts/ConsoleLayout.tsx` | 110 |
+| `src/pages/app/DashboardPage.tsx` | 109 |
 | `src/pages/app/ExplorerPage.tsx` | 107 |
-| `src/layouts/ConsoleLayout.tsx` | 107 |
-| `src/pages/app/DashboardPage.tsx` | 103 |
 | `src/mocks/handlers.ts` | 98 |
 
-Excluding the generated service worker, the largest hand-written file is `src/config/brand.ts` at 141 lines. No application file exceeds 137 lines.
+Excluding the generated service worker, the largest hand-written file is `src/config/brand.ts` at 141 lines. The largest application page is `src/pages/app/AssistantPage.tsx` at 137 lines.
 
 ### Test-to-source ratio
 
-Test code totals 207 lines across 4 files (`src/test/` plus `e2e/smoke.spec.ts`). Application source under `src/` totals 1,896 lines excluding tests. Ratio: roughly **0.11 test lines per source line** — thin unit coverage plus one Playwright smoke spec, consistent with a demo-grade project. See [How to contribute](how-to-contribute) for how to run the suites.
+Test code totals 207 lines across four files in `src/test/` and `e2e/`. TypeScript and TSX application source under `src/`, excluding `src/test/`, totals 1,877 lines across 42 files. That is about **0.11 test lines per source line**. See [How to contribute](how-to-contribute) for the test workflow.

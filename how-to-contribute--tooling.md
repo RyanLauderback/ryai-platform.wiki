@@ -10,7 +10,7 @@ Every build, test, lint, and deploy behavior is driven by a small set of root co
 | `tsconfig.json` | Strict TypeScript: `strict: true`, ES2022 target and libs, `moduleResolution: "Bundler"`, `jsx: react-jsx`, `noEmit`, plus the `@/*` → `./src/*` path alias and types for `vite/client`, `vitest/globals`, jest-dom, and node. Includes `src`, both config TS files, and `e2e`. |
 | `tailwind.config.ts` | Tailwind with `darkMode: "class"`, content globs for `index.html` and `src/**/*.{ts,tsx}`, and the brand palette extension (`ink`, `brand` scale, `mint`, soft shadow, Inter font). |
 | `postcss.config.js` | PostCSS pipeline: `tailwindcss` plus `autoprefixer`. |
-| `eslint.config.js` | Flat ESLint config: JS and typescript-eslint recommended sets, react-hooks rules, react-refresh export rule, unused-vars error with `_` prefix exemption, `eslint-config-prettier` last to disable formatting rules, and ignores for `dist`, `coverage`, `playwright-report`, `test-results`, and `public/mockServiceWorker.js`. |
+| `eslint.config.js` | Flat ESLint config: JS and typescript-eslint recommended sets, react-hooks rules, react-refresh export rule, unused-vars error with `_` prefix exemption, enforced TypeScript naming conventions, `eslint-config-prettier` last to disable formatting rules, and ignores for `dist`, `coverage`, `playwright-report`, `test-results`, and `public/mockServiceWorker.js`. |
 | `.prettierrc` | Prettier: semicolons, double quotes, trailing commas, 100-column width. |
 | `commitlint.config.js` | Extends `@commitlint/config-conventional`; invoked by `.husky/commit-msg`. |
 | `playwright.config.ts` | E2E runner: `e2e/` test dir, base URL `http://127.0.0.1:4173`, trace on first retry, CI-only retries, and a `webServer` that starts `vite preview`. Single Chromium project. |
@@ -23,5 +23,10 @@ Every build, test, lint, and deploy behavior is driven by a small set of root co
 - Prettier is the only formatter; ESLint defers to it through `eslint-config-prettier`, so formatting disputes should be settled by running `npx prettier --write`.
 - The `@/` alias works in TypeScript, Vitest, and Vite builds because it is declared in both `tsconfig.json` (`paths`) and `vite.config.ts` (`resolve.alias`). Playwright files import only from `@playwright/test`, so they do not need the alias.
 - `npm run lint` passes `--max-warnings=0`, so warnings (for example from `react-refresh/only-export-components`) fail the gate, not just errors.
+- For TypeScript, ESLint allows `camelCase` or `PascalCase` functions;
+  `camelCase`, `PascalCase`, or `UPPER_CASE` variables; `camelCase` parameters; and
+  `PascalCase` type-like declarations. Leading underscores are allowed on variables
+  and parameters. See [patterns and conventions](how-to-contribute--patterns-and-conventions) for the
+  semantic guidance and examples.
 
 Related: [testing](how-to-contribute--testing) for the Vitest block details, [configuration](reference--configuration) for runtime configuration values, and [deployment](deployment) for the Netlify side.

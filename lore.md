@@ -1,101 +1,102 @@
 # Lore
 
-The history of Corvex Console as told by its Git log. The honest summary: there is exactly one era, and it lasted about nine minutes.
+The history of Corvex Console as told by its Git graph. It began as a nine-minute build, became a generated wiki the next day, and then turned into a small laboratory for repeating and resetting the same marketing-copy change.
 
 ## Eras
 
-### The initial build (2026-09-21, 22:18:44 to 22:27:52 -04:00)
+### The initial build (2026-09-21)
 
-All 18 commits were created on a single evening, 2026-09-21, between 22:18:44 and 22:27:52 -04:00. There are no earlier or later commits, no tags, and no merges. Within that burst, the commit sequence falls into four recognizable phases:
+The first 18 commits landed between 22:18:44 and 22:27:52 -04:00, a span of 9 minutes and 8 seconds. That burst has four recognizable phases:
 
-**Phase 1: Scaffold and tooling (22:18:44 - 22:18:50)**
+1. **Scaffold and tooling:** `d2bbcad`, `713cea0`, and `1370181` created the Vite application, lint and commit hooks, and centralized brand system.
+2. **Product surface:** nine feature commits from `50c3e33` through `ab5bb26` built marketing, mock data and authentication, the console, explorer, assistant, integrations, analytics, and settings.
+3. **Quality and delivery:** `330617f` through `2bed7fa` added tests, CI, Netlify configuration, and contributor documentation.
+4. **Marketing architecture:** `73ece1e` replaced two page-sized marketing components with the compositions and sections under `src/marketing/`.
 
-- `d2bbcad` chore: scaffold Vite React application (22:18:44)
-- `713cea0` chore: configure linting and commit hooks (22:18:47)
-- `1370181` feat: add centralized brand system (22:18:50)
+That final refactor touched 19 files with 315 additions and 184 deletions. It deleted `src/pages/LandingPage.tsx` and `src/pages/PricingPage.tsx`, introduced `src/marketing/Landing.tsx`, `src/marketing/Pricing.tsx`, `src/marketing/PricingTierCard.tsx`, and the reusable sections under `src/marketing/sections/`, and kept pricing data centralized in `src/config/brand.ts`.
 
-**Phase 2: Product features (22:18:56 - 22:19:27)**
+### The wiki arrives (2026-09-22)
 
-- `50c3e33` feat: build marketing and pricing pages (22:18:56)
-- `1eee2fc` feat: add MSW mock API and seed data (22:19:00)
-- `396b114` feat: add mock authentication and session state (22:19:05)
-- `0a7b66b` feat: add console shell and dashboard (22:19:09)
-- `04f1b34` feat: add searchable data explorer (22:19:14)
-- `7fac9bd` feat: add cited AI research assistant (22:19:16)
-- `1c3bafe` feat: add API MCP and connector management (22:19:19)
-- `7e98b36` feat: add usage analytics visualizations (22:19:22)
-- `ab5bb26` feat: add organization settings page (22:19:27)
+Commit `22b96e0`, `docs: add generated codebase wiki`, added 31 Markdown pages and `droid-wiki/.wiki-meta.json`. Together with its `.gitignore` update, the commit changed 33 paths and added 1,713 lines. This was the single largest jump in the measured repository after the application scaffold.
 
-**Phase 3: Quality gates and release plumbing (22:19:33 - 22:19:50)**
+### The copy-and-reset workshop (2026-09-23)
 
-- `330617f` test: add unit and component coverage (22:19:33)
-- `4c8c8d4` test: add Playwright smoke workflow (22:19:37)
-- `c85953c` ci: add GitHub quality workflow (22:19:40)
-- `635f1dd` chore: configure Netlify deployment (22:19:44)
-- `2bed7fa` docs: add project and contribution guides (22:19:50)
+Commit `f6694d5` first added `AGENTS.md`. The rest of the day repeatedly exercised ticket CVX-42:
 
-**Phase 4: Marketing refactor (22:27:52)**
+- `340250e` changed the hero call to action from “Start exploring” to “Start free trial,” added citation-oriented subcopy, renamed the Professional plan to Pro, and updated tests and mock account labels. `896d686` made the browser test derive its hero text from `src/config/brand.ts`.
+- Merge `a1bc62f` brought that work in as pull request #1. Just 3 minutes and 5 seconds later, `ee7f722` restored the pre-experiment application tree.
+- `4f4550e` applied the six-file version of the copy change again, and merge `1e89b5f` landed it as pull request #2. `f410e36` reversed it again; merge `9c76e4d` carried that reset through pull request #3.
+- `00d0ae4` prepared the same six-file copy state for a third attempt.
 
-- `73ece1e` refactor: align marketing architecture and pricing (22:27:52) — HEAD
+The resulting tree states are unusually repetitive. Pull request merges #1 and #2 produced identical trees, and the tree at `00d0ae4` matched them. The reset commits `ee7f722` and `f410e36`, plus merge `9c76e4d`, all matched the tree at `f6694d5`.
 
-The gap between Phase 3 (ending 22:19:50) and Phase 4 (22:27:52) is about 8 minutes, longer than the entire rest of the history combined.
+### Naming rules split the timeline (2026-09-23)
 
-## Longest-standing features
+While the third copy branch waited, `c13e956` took a separate branch from `9c76e4d` and formalized naming:
 
-Everything is equally young. The oldest code in the repository is the scaffold commit `d2bbcad` (2026-09-21 22:18:44), and no part of the tree is more than about nine minutes older than any other part. Files like `index.html`, `package.json`, and `src/main.tsx` trace to that root commit; most feature files were written once in Phase 2 and never edited again.
+- `camelCase` for variables, parameters, and non-component functions
+- `PascalCase` for components and type-like declarations
+- optional `UPPER_CASE` for immutable constants
+- explicit handling for destructured component values such as `Icon`
 
-## Major rewrites
+The rules live in `eslint.config.js` and are documented in `AGENTS.md` and `CONTRIBUTING.md`. Four components were reshaped to satisfy them: `src/layouts/ConsoleLayout.tsx`, `src/marketing/sections/FeatureGrid.tsx`, `src/pages/app/DashboardPage.tsx`, and `src/pages/app/SettingsPage.tsx`. Merge `2f145b0` landed that work as pull request #5.
 
-There has been one: HEAD commit `73ece1e` "refactor: align marketing architecture and pricing" (2026-09-21 22:27:52), which touched 19 files with +315/-184 lines.
+The pull-request numbering tells the branch story: #5 merged on September 23 while the already-open #4 remained pending.
 
-Before this commit, the landing and pricing experiences lived in two monolithic page components, `src/pages/LandingPage.tsx` (139 lines, now deleted) and `src/pages/PricingPage.tsx`. The refactor replaced them with a composed marketing architecture:
+### The late merge and final reset (2026-09-27)
 
-- `src/marketing/Landing.tsx` and `src/marketing/Pricing.tsx` as thin page-level compositions
-- `src/marketing/PricingTierCard.tsx` plus reusable sections under `src/marketing/sections/`: `Hero.tsx`, `LogoCloud.tsx`, `FeatureGrid.tsx`, `ProductPreview.tsx`, `Testimonial.tsx`, `PricingTeaser.tsx`, `CTA.tsx`, `Footer.tsx`
-- Plan metadata centralized in `src/config/brand.ts` so pricing tiers are defined once and reused
+Four days later, merge `1c36187` landed the third copy attempt as pull request #4 on top of the naming changes. Commit `9243e1c` reversed the same six copy-related paths 15 minutes and 43 seconds later.
 
-`src/App.tsx`, `src/mocks/handlers.ts`, and `src/test/app.test.tsx` were adjusted to match. The result is visible in the [by the numbers](by-the-numbers) page: `src/marketing/` files average 27 lines each, versus 97 for the remaining `src/pages/` files.
+The final reset did not undo the naming work. Compared with `f6694d5`, current HEAD differs only in the seven naming-related paths, with 90 additions and 46 deletions. The hero, pricing, mock account labels, and their tests are back to their pre-CVX-42 state.
+
+## What endured
+
+Most feature files from the original burst were still written once and left alone. Later churn is concentrated in two bounded areas:
+
+- the copy experiment repeatedly touched `src/config/brand.ts`, `src/marketing/sections/Hero.tsx`, `src/mocks/handlers.ts`, `src/store/auth.ts`, `src/test/app.test.tsx`, and eventually `e2e/smoke.spec.ts`
+- naming enforcement changed configuration, guidance, and four component files
+
+The architectural rewrite from `73ece1e`, the generated wiki from `22b96e0`, and the naming rules from `c13e956` all remain in HEAD. The experimental copy does not.
 
 ## Growth trajectory
 
-Cumulative tracked lines after each commit (excluding `package-lock.json` and the generated `public/mockServiceWorker.js`), computed from `git show --numstat`:
+These checkpoints count tracked lines while excluding `package-lock.json` and the generated `public/mockServiceWorker.js`.
 
-| Commit | Cumulative lines |
-| --- | --- |
-| `d2bbcad` scaffold | 391 |
-| `713cea0` linting/hooks | 423 |
-| `1370181` brand system | 616 |
-| `50c3e33` marketing pages | 837 |
-| `1eee2fc` MSW mock API | 1,061 |
-| `396b114` auth/session | 1,201 |
-| `0a7b66b` console shell | 1,454 |
-| `04f1b34` explorer | 1,561 |
-| `7fac9bd` assistant | 1,698 |
-| `1c3bafe` integrations | 1,821 |
-| `7e98b36` analytics | 1,927 |
-| `ab5bb26` settings | 1,976 |
-| `330617f` unit tests | 2,148 |
-| `4c8c8d4` e2e workflow | 2,203 |
-| `c85953c` CI workflow | 2,242 |
-| `635f1dd` Netlify | 2,254 |
-| `2bed7fa` docs | 2,358 |
-| `73ece1e` marketing refactor | 2,489 |
+| Commit | State | Cumulative lines |
+| --- | --- | ---: |
+| `d2bbcad` | Initial scaffold | 391 |
+| `73ece1e` | Marketing refactor complete | 2,489 |
+| `22b96e0` | Generated wiki added | 4,202 |
+| `f6694d5` | Agent guidance added | 4,263 |
+| `a1bc62f` | First copy merge | 4,278 |
+| `ee7f722` | First reset | 4,263 |
+| `1e89b5f` | Second copy merge | 4,278 |
+| `9c76e4d` | Second reset merged | 4,263 |
+| `2f145b0` | Naming convention merged | 4,307 |
+| `1c36187` | Third copy merge | 4,322 |
+| `9243e1c` | Final reset | 4,307 |
 
 ```mermaid
 xychart-beta
-    x-axis ["d2bb", "1370", "1eee", "0a7b", "7fac", "7e98", "3306", "c859", "2bed", "73ec"]
-    y-axis "Cumulative lines" 0 --> 2600
-    bar [391, 616, 1061, 1454, 1698, 1927, 2148, 2242, 2358, 2489]
+    x-axis ["scaffold", "refactor", "wiki", "guidance", "copy 1", "reset 1", "copy 2", "reset 2", "naming", "copy 3", "HEAD"]
+    y-axis "Cumulative lines" 0 --> 4500
+    line [391, 2489, 4202, 4263, 4278, 4263, 4278, 4263, 4307, 4322, 4307]
 ```
 
-Growth is monotonic and almost perfectly linear through the feature phase: each feature commit added a roughly constant slice of 100-250 lines, and even the HEAD refactor netted +131 lines despite deleting two pages.
+The wiki, not the copy experiment, is the largest post-build growth event. Copy and reset oscillate by 15 lines, while naming enforcement leaves a net 44-line increase.
+
+## History shape
+
+HEAD contains 34 commits: 29 ordinary commits and five merges. Activity falls on four dates—18 commits on September 21, one on September 22, 13 on September 23, and two on September 27. There are no tags.
+
+The graph also has two identities for one named author. Ordinary commits use RyanLauderback's personal email; the five GitHub merge commits use a no-reply address. See [By the numbers](by-the-numbers) for the trailer and churn counts.
 
 ## Date oddities
 
-The record contradicts itself, factually:
+The longer history did not resolve the repository's calendar contradiction:
 
-- Every Git commit is dated **2026-09-21**, in a ~9-minute window.
-- `CHANGELOG.md` dates release **0.1.0 as 2025-01-15**, more than a year before the repository's first commit.
-- `package.json` agrees with the changelog on the version number (0.1.0) but has no date.
+- Git begins on **2026-09-21** and reaches **2026-09-27**.
+- `CHANGELOG.md` dates release **0.1.0** as **2025-01-15**.
+- `package.json` agrees on version 0.1.0 but contains no release date.
 
-So the version history claims the app shipped in January 2025, while the commit history claims it did not exist until September 2026. Both cannot be true; the changelog date is best read as fictional framing for the demo, and the commit dates as the environment clock at build time. See [Fun facts](fun-facts) for related anomalies.
+The changelog therefore places the release more than a year before the first commit. For this fictional demo, its date is best understood as product framing rather than repository chronology. See [Fun facts](fun-facts) for more anomalies.

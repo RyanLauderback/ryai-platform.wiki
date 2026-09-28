@@ -32,9 +32,21 @@ Tailwind utility classes with the palette from `tailwind.config.ts` (`ink`, `bra
 
 Use Zustand for client state and keep it minimal. Today there are exactly two persisted stores: auth (`src/store/auth.ts`) and theme (`src/store/theme.ts`). Prefer deriving values from React Query cache over adding new stores.
 
+## Naming
+
+`eslint.config.js` enforces project naming in TypeScript and TSX:
+
+- Types and type-like declarations use `PascalCase`.
+- Ordinary functions use `camelCase`; React components may use `PascalCase`.
+- Variables use `camelCase`, `PascalCase`, or `UPPER_CASE`. A leading underscore is allowed for intentionally unused values.
+- Parameters use `camelCase`, with the same leading-underscore allowance.
+
+Destructured component values need special care. When a data object stores a component in a property such as `icon`, destructure it as `icon: iconComponent`, then assign `const IconComponent = iconComponent` before using it in JSX. Examples appear in `src/layouts/ConsoleLayout.tsx`, `src/marketing/sections/FeatureGrid.tsx`, `src/pages/app/DashboardPage.tsx`, and `src/pages/app/SettingsPage.tsx`.
+
 ## Commits, branches, and hooks
 
 - Branch names use `feat/*`, `fix/*`, `chore/*`, `docs/*`, or `test/*` prefixes.
+- Ticket branches include the Jira key when work starts from Jira, for example `feat/cvx-142-hero-cta`.
 - Commit messages follow Conventional Commits, enforced by commitlint via `.husky/commit-msg`.
 - `lint-staged` runs ESLint and Prettier on staged files via `.husky/pre-commit`.
 

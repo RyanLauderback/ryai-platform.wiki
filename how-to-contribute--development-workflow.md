@@ -16,6 +16,12 @@ Create a branch from the latest `main` with one of five prefixes:
 
 Example: `git switch -c feat/explorer-sector-filters`.
 
+For ticket work, use `feat/<ticket-key>-<slug>`. For example:
+
+```bash
+git switch -c feat/cvx-142-hero-cta
+```
+
 ## Commits
 
 Commit messages must follow [Conventional Commits](https://www.conventionalcommits.org/). `commitlint.config.js` extends `@commitlint/config-conventional` with no overrides. Examples that pass:
@@ -43,6 +49,26 @@ Because hooks fix staged files in place, re-stage any files lint-staged modified
 2. Fill in `.github/pull_request_template.md`: summary, the five-item validation checklist, and screenshots for visible changes.
 3. Request review from `@corvex-demo/platform` per `.github/CODEOWNERS` (a placeholder team; the maintainer reviews).
 4. Address feedback with additional commits on the same branch. Merge once CI is green and review is approved.
+
+Do not merge your own PR; a human merges it after review.
+
+## Jira ticket workflow
+
+When assigned a Jira ticket:
+
+1. Read it through the Jira connector. Its summary, description, and acceptance
+   criteria define the scope.
+2. Create the ticket branch, implement only that scope, satisfy every acceptance
+   criterion, and run the quality gates.
+3. Push and open a PR to `main`. Include the ticket URL,
+   `https://ryanpersonalorg.atlassian.net/browse/<KEY>`, in the PR body.
+4. Comment the PR URL on the ticket and transition it to **In Review**, or the closest
+   available status.
+5. Report the branch, PR URL, and quality-gate results.
+
+If the ticket is ambiguous, prefer the smallest change that satisfies its acceptance
+criteria and note any assumptions in the PR body. Commit messages remain Conventional
+Commits and should reference the ticket key in the body.
 
 ## What CI runs
 
